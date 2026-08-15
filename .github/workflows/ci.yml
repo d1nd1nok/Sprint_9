@@ -14,10 +14,17 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Pull Chrome image for Selenoid
+        run: docker pull selenoid/chrome:128.0
+
       - name: Start Selenoid
-        uses: aerokube/selenoid-github-action@v1
-        with:
-          browser-version: "128.0"
+        run: |
+          docker run -d --name selenoid \
+            -p 4444:4444 \
+            -v /var/run/docker.sock:/var/run/docker.sock \
+            -v ${{ github.workspace }}/config.json:/etc/selenoid/config.json:ro \
+            aerokube/selenoid:latest \
+            -conf /etc/selenoid/config.json -limit 5
 
       - name: Set up Python
         uses: actions/setup-python@v5
