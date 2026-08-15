@@ -1,5 +1,7 @@
+import os
 import pytest
 from selenium import webdriver
+from selenium.webdriver.chrome.options import Options
 from pages.login_page import LoginPage
 from pages.register_page import RegisterPage
 from pages.main_page import MainPage
@@ -10,7 +12,21 @@ from urls import LOGIN_URL, REGISTER_URL, CREATE_RECIPE_URL
 
 @pytest.fixture
 def driver():
-    driver = webdriver.Chrome()
+    selenoid_url = os.environ.get("SELENOID_URL")
+    if selenoid_url:
+        options = Options()
+        options.set_capability("browserName", "chrome")
+        options.set_capability("browserVersion", "128.0")
+        options.set_capability("selenoid:options", {
+            "enableVNC": True,
+            "enableVideo": False
+        })
+        driver = webdriver.Remote(
+            command_executor=selenoid_url,
+            options=options
+        )
+    else:
+        driver = webdriver.Chrome()
     yield driver
     driver.quit()
 
