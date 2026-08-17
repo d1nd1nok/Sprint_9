@@ -1,8 +1,6 @@
 import os
 
 import allure
-from selenium.webdriver.support.wait import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
 
 from locators.create_recipe_page_locator import CreateRecipePageLocator
 from pages.base_page import BasePage
@@ -24,8 +22,8 @@ class CreateRecipePage(BasePage):
 
     @allure.step('Загрузить изображение: {file_path}')
     def upload_image(self, file_path):
-        input_el = self.driver.find_element(
-            *CreateRecipePageLocator.IMAGE_UPLOAD_INPUT
+        input_el = self.find_element_directly(
+            CreateRecipePageLocator.IMAGE_UPLOAD_INPUT
         )
         input_el.send_keys(os.path.abspath(file_path))
 
@@ -38,11 +36,7 @@ class CreateRecipePage(BasePage):
         self.set_text(
             CreateRecipePageLocator.INGREDIENT_INPUT, ingredient_name
         )
-        WebDriverWait(self.driver, 10).until(
-            EC.visibility_of_element_located(
-                CreateRecipePageLocator.INGREDIENT_DROPDOWN_ITEM
-            )
-        )
+        self.find_element(CreateRecipePageLocator.INGREDIENT_DROPDOWN_ITEM)
         self.click_element(CreateRecipePageLocator.INGREDIENT_DROPDOWN_ITEM)
         self.set_text(
             CreateRecipePageLocator.INGREDIENT_AMOUNT_INPUT, str(amount)

@@ -41,6 +41,10 @@ class BasePage:
         )
         return self.driver.current_url
 
+    @allure.step('Найти элемент без ожидания видимости')
+    def find_element_directly(self, locator):
+        return self.driver.find_element(*locator)
+
     @allure.step('Проверить, что элемент отображается')
     def is_element_displayed(self, locator):
         return self.find_element(locator).is_displayed()
