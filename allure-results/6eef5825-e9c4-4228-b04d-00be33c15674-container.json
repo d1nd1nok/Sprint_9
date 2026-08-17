@@ -1,0 +1,1 @@
+{"uuid": "c8d28295-255c-46bc-9ec7-3a8a6c1b68d8", "children": ["9c3b887f-2e38-4a76-a3b5-4cdf8a6a28c3"], "befores": [{"name": "recipe_data", "status": "passed", "start": 1786738516086, "stop": 1786738516087}], "afters": [{"name": "recipe_data::<lambda>", "start": 1786738519001}], "start": 1786738516086, "stop": 1786738519002}
